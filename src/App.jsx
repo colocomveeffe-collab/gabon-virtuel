@@ -27,6 +27,7 @@ const publications = [
 function App() {
   const [likes, setLikes] = useState([]);
   const [postText, setPostText] = useState('');
+  const [posts, setPosts] = useState(publications);
 
   const toggleLike = (id) => {
     setLikes((current) =>
@@ -35,7 +36,23 @@ function App() {
         : [...current, id]
     );
   };
+const handlePublish = () => {
+    if (!postText.trim()) return;
 
+    const newPost = {
+      id: Date.now(),
+      author: 'Vous',
+      category: 'Communauté',
+      time: "À l'instant",
+      text: postText,
+      likes: 0,
+      comments: 0,
+      symbol: '👤',
+    };
+
+    setPosts((current) => [newPost, ...current]);
+    setPostText('');
+  };
   return (
     <div className="app">
       <header className="topbar">
@@ -108,7 +125,7 @@ function App() {
               <span>📷 Photo · 🎬 Vidéo</span>
               <button
                 className="publish"
-                onClick={() => setPostText('')}
+                onClick={handlePublish}
                 disabled={!postText.trim()}
               >
                 Publier
@@ -119,7 +136,7 @@ function App() {
           <section className="publications">
             <h2>Fil d'actualité</h2>
 
-            {publications.map((post) => (
+            {posts.map((post) => (
               <article className="post" key={post.id}>
                 <div className="post-header">
                   <div className="avatar">{post.symbol}</div>
